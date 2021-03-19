@@ -14,17 +14,17 @@ Divide the system into two parts:
 ## Core concepts
 There are 3 major parts inside a Blackrik application.
 
-### Aggregates
+### [Aggregates](API-Reference#Aggregates)
 An aggregate represents a state of a single unit inside your system (e.g. user).
 It receives commands that request changes of the unit's state (e.g. update user).
 A command can emit an event to tell the system that a state change happened (e.g. user was updated)
 It also has a projection that uses all events that belong to the unit, to build the current state to be used inside the commands.
 
-### ReadModels
+### [ReadModels](API-Reference#ReadModels)
 A read model will listen to events of an aggregate and will also efficiently build a projection of the current state.
 It also has resolvers that will use the read model's projection to perform queries (for the client).
 
-### Sagas
+### [Sagas](API-Reference#Sagas)
 Just like read models, sagas will listen to events of an aggregate and execute business logic.
 They are also called process managers.
 A saga may execute so called "side effects" such as executing other commands, calling external web-services or sending emails.
