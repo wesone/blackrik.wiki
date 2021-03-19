@@ -36,7 +36,7 @@ module.exports = {
             throw new BadRequestError('Please give us your real name');
 
         return {
-            type: USER_UPDATED,
+            type: 'USER_UPDATED',
             payload
         };
     }
