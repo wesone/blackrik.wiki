@@ -1,3 +1,3 @@
-* [Aggregates]
-* * [Commands]
-* * [Projection]
+* [Aggregates](Aggregates)
+    * [Commands](Commands)
+    * [Projection](Projection)
