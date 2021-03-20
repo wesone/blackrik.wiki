@@ -2,6 +2,7 @@
 * [API Reference](API-Reference)
     * [Blackrik](Blackrik)
     * [Config](Config)
+        * [Introduction](Config#Introduction)
         * [Aggregates](Config#Aggregates)
         * [ReadModels](Config#ReadModels)
         * [Sagas](Config#Sagas)
