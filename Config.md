@@ -21,7 +21,7 @@ A config can have the following properties:
 
 # Aggregates
 An array of objects where each object represents an aggregate.  
-Each aggregate needs to have a unique `name`, `commands` and a `projection`.  
+Each aggregate needs to have a unique `name`, [commands](Aggregates#Commands) and a [projection](Aggregates#Projection).  
 
 Example:
 ```javascript
@@ -41,7 +41,7 @@ aggregates: [
 
 # ReadModels
 An array of objects where each object represents a read model.  
-Each read model needs to have a unique `name`, a `projection` and `resolvers`.  
+Each read model needs to have a unique `name`, a [projection](ReadModels#Projection) and [resolvers](ReadModel#Resolver).  
 The projection and the resolvers depend on a store that is accessed through an adapter (if your store is a MySQL database, you need an adapter to that database).
 By default the adapter `'default'` will be used.  
 You can reference any adapter from the [ReadModelStoreAdapters](Config#ReadModelStoreAdapters) object.
