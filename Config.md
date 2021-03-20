@@ -1,0 +1,202 @@
+# Introduction
+To create a new Blackrik instance you have to provide a config.  
+Optionally you can provide multiple configs that will be merged.  
+Examples: `new Blackrik(config)`, `new Blackrik(config1, config2)`  
+A config can have the following properties:
+```javascript
+{
+    aggregates: [],
+    readModels: [],
+    sagas: [],
+    readModelStoreAdapters: {},
+    eventStoreAdapter: {},
+    eventBusAdapter: {},
+    server: {
+        config: {},
+        middlewares: [],
+        routes: []
+    }
+}
+```
+
+# Aggregates
+An array of objects where each object represents an aggregate.  
+Each aggregate needs to have a unique `name`, `commands` and a `projection`.  
+
+Example:
+```javascript
+aggregates: [
+    {
+        name: 'user',
+        commands: require('./aggregates/user.commands'),
+        projection: require('./aggregates/user.projection')
+    },
+    {
+        name: 'project',
+        commands: require('./aggregates/project.commands'),
+        projection: require('./aggregates/project.projection')
+    }
+]
+```
+
+# ReadModels
+An array of objects where each object represents a read model.  
+Each read model needs to have a unique `name`, a `projection` and `resolvers`.  
+The projection and the resolvers depend on a store that is accessed through an adapter (if your store is a MySQL database, you need an adapter to that database).
+By default the adapter `'default'` will be used.  
+You can reference any adapter from the [ReadModelStoreAdapters](Config#ReadModelStoreAdapters) object.
+
+Example:
+```javascript
+readModels: [
+    {
+        name: 'users',
+        projection: require('./readModels/users.projection'),
+        resolvers: require('./readModels/users.resolvers'),
+    },
+    {
+        name: 'projects',
+        projection: require('./readModels/projects.projection'),
+        resolvers: require('./readModels/projects.resolvers'),
+        adapter: 'MyCustomAdapter'
+    }
+]
+```
+
+# Sagas
+An array of objects where each object represents a saga (also called process manager).  
+Each saga needs to have a `name` and a `source`.  
+The name needs to be unique across all sagas and read models.  
+Just like [read models](Config#ReadModels), sagas depend on a store that is accessed through an adapter.  
+By default the adapter `'default'` will be used.  
+You can reference any adapter from the [ReadModelStoreAdapters](Config#ReadModelStoreAdapters) object.
+
+Example:
+```javascript
+sagas: [
+    {
+        name: 'saga-users',
+        source: require('./sagas/users'),
+        adapter: 'default'
+    }
+]
+```
+
+# ReadModelStoreAdapters
+An object that contains the read model store adapters that are available to the application. 
+Each adapter has the properties `module` and `args`.  
+Refer to [read model store adapter](ReadModelStoreAdapter) to see how to create a read model store adapter.
+
+The property `module` is a string that contains the full path to the adapter (or just the name of the module if the module is a stand-alone package).
+
+The property `args` will be used as a configuration for the adapter and it's content will depend on the adapter.
+
+Example:
+```javascript
+readModelStoreAdapters: {
+    default: {
+        module: Blackrik.ADAPTERS.READMODELSTORE.MySQL
+        args: {
+            host: 'localhost',
+            database: 'readmodelstore',
+            user: process.env.READMODELSTORE_DATABASE_USER,
+            password: process.env.READMODELSTORE_DATABASE_PASSWORD
+        }
+    },
+    MyCustomAdapter: {
+        module: __dirname + '/MyCustomAdapter'
+    },
+}
+```
+
+# EventStoreAdapter
+An object that has the properties `module` and `args`.  
+Refer to [event store adapter](EventStoreAdapter) to see how to create an event store adapter.
+
+The property `module` is a string that contains the full path to the adapter (or just the name of the module if the module is a stand-alone package).
+
+The property `args` will be used as a configuration for the adapter and it's content will depend on the adapter.
+
+Example:
+```javascript
+eventStoreAdapter: {
+    module: Blackrik.ADAPTERS.EVENTSTORE.MySQL
+    args: {
+        host: 'localhost',
+        database: 'eventstore',
+        user: process.env.EVENTSTORE_DATABASE_USER,
+        password: process.env.EVENTSTORE_DATABASE_PASSWORD
+    }
+}
+```
+
+# EventBusAdapter
+An object that has the properties `module` and `args`.  
+Refer to [event bus adapter](EventBusAdapter) to see how to create an event bus adapter.
+
+The property `module` is a string that contains the full path to the adapter (or just the name of the module if the module is a stand-alone package).
+
+The property `args` will be used as a configuration for the adapter and it's content will depend on the adapter.
+
+Example:
+```javascript
+eventBusAdapter: {
+    module: Blackrik.ADAPTERS.EVENTBUS.Kafka
+    args: {
+        brokers: ['localhost:9092']
+    }
+}
+```
+
+# Server
+Blackrik utilizes [Express](https://expressjs.com/) as a server and you are able to affect the creation of the server by using the `server` property.
+
+Example:
+```javascript
+server: {
+    config: {
+        port: 3000,
+        skipDefaultMiddlewares: false
+    },
+    middlewares: [
+        (req, res, next) => next(),
+        [
+            '/middleware/test',
+            (req, res, next) => next(),
+            (req, res, next) => next()
+        ]
+    ],
+    routes: [
+        {
+            method: 'GET',
+            path: '/test',
+            callback: (req, res) => {
+                console.log('CALLED /test');
+            }
+        }
+    ]
+}
+```
+
+## Config
+An object that acts as a config for the server creation.
+
+### Properties
+Name | Type | Attribute | Description
+:--- | :--- | :--- | :---
+port | int | default: `3000` | The port the server listens on. If the port is `0`, the operating system will assign an arbitrary unused port
+skipDefaultMiddlewares | boolean | optional<br>default: false | By default Blackrik will add the middlewares [Helmet](https://www.npmjs.com/package/helmet) and [compression](https://www.npmjs.com/package/compression) to the server. You can prevent this by using `skipDefaultMiddlewares: true`
+
+## Middlewares
+An array where each entry represents an [Express](https://expressjs.com/) middleware.  
+A middleware can either be a `Function` or an array of the form `[path: string, ...functions: Function]` (to execute a middleware or multiple middlewares only if a specific path was requested).
+
+## Routes
+An array of objects where each object represents a route.  
+
+### Properties
+Name | Type | Attribute | Description
+:--- | :--- | :--- | :---
+method | string | | The HTTP method to use for a request to this route (`all` is also allowed to us every HTTP method, see [HTTP methods](Blackrik#HTTP_METHODS))
+path | string \| array | | The path to request (it may contain a pattern e.g. `/user/:id` will match `/user/42`, `/user/21`, ...)
+callback | Function | | The callback to execute if the `path` was requested using the HTTP method in `method`
