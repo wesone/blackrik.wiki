@@ -84,12 +84,90 @@ if(userWantsCoffee())
 ```
 
 # constructor
-Creates a new Blackrik instance.
+`constructor(...configs: object)`  
+Creates a new Blackrik instance based on the provided [config(s)](Config).  
+Example:
+```javascript
+const Blackrik = require('blackrik');
+
+blackrik = new Blackrik({
+    // ...
+});
+```
 
 # start
+`async start()`  
+Initializes the application and starts the server.
 
 # executeCommand
+`async executeCommand(command: object, ?causationEvent: object): boolean`  
+Sends a command to an aggregate. 
+ 
+### Parameters
+Name| Type | Attribute | Description
+:--- | :--- | :--- | :---
+command | object | | The command to be executed
+causationEvent | object | optional<br>default: `null` | An event that is the cause of this command (a resulting event will be a child of the causationEvent)
+
+### Return
+`true` if an event was created, otherwise `false`  
+May throw an error
+
+Example:
+```javascript
+try
+{
+    await executeCommand({
+        aggregateName: 'User',
+        aggregateId: uuid(),
+        type: 'create',
+        payload: {
+            email: 'blackrik@example.com',
+            name: 'Blackrik'
+        }
+    });
+}
+catch(e)
+{
+    console.error(e);
+}
+```
+```javascript
+// inside a saga
+'USER_CREATED': async (store, {aggregateId, payload: {email}}, sideEffects) => {
+    if(await store.findOne('emails', {email}))
+        return await executeCommand({
+            aggregateName: 'User',
+            aggregateId,
+            type: 'reject',
+            payload: {
+                reason: 'E-Mail address already taken'
+            }
+        });
+    await store.insert('emails', {email});
+}
+```
 
 # scheduleCommand
+`async scheduleCommand()`  
+To be implemented...
 
 # executeQuery
+`async executeQuery(readModel: string, resolver: string, ?query: object): mixed`  
+Executes a query on the read model's resolver.
+
+### Parameters
+Name | Type | Attribute | Description
+:--- | :--- | :--- | :---
+readModel | string | | The read model name to execute the query on
+resolver | string | | The name of the resolver of the read model
+query | object | optional<br>default: `{}` | A query for the resolver
+
+### Return
+The result of the resolver  
+May throw an error
+
+Example:
+```javascript
+const response = await executeQuery('users', 'get', {id: 42});
+```
