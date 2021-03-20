@@ -1,4 +1,11 @@
-# Aggregates
+# Config
+To create a new Blackrik instance you have to provide a config (`new Blackrik(config)`).
+A config consists of the following properties:
+
+## Aggregates
+An array of objects where each object represents an aggregate.  
+Each aggregate needs to have a unique `name`, `commands` and a `projection`.  
+
 Example:
 ```javascript
 aggregates: [
@@ -6,9 +13,115 @@ aggregates: [
         name: 'user',
         commands: require('./aggregates/user.commands'),
         projection: require('./aggregates/user.projection')
+    },
+    {
+        name: 'project',
+        commands: require('./aggregates/project.commands'),
+        projection: require('./aggregates/project.projection')
     }
 ]
 ```
+
+## ReadModels
+An array of objects where each object represents a read model.  
+Each read model needs to have a unique `name`, a `projection` and `resolvers`.  
+The projection and the resolvers depend on a store that is accessed through an adapter (if your store is a MySQL database, you need an adapter to that database).
+By default the adapter `'default'` will be used.  
+You can reference any adapter from the [ReadModelStoreAdapters](API-Reference#ReadModelStoreAdapters) object.
+
+Example:
+```javascript
+readModels: [
+    {
+        name: 'users',
+        projection: require('./readModels/users.projection'),
+        resolvers: require('./readModels/users.resolvers'),
+    },
+    {
+        name: 'projects',
+        projection: require('./readModels/projects.projection'),
+        resolvers: require('./readModels/projects.resolvers'),
+        adapter: 'MyCustomAdapter'
+    }
+]
+```
+
+## Sagas
+An array of objects where each object represents a saga (also called process manager).  
+Each saga needs to have a `name` and a `source`.  
+The name needs to be unique across all saga and read models.  
+Just like [read models](API-Reference#ReadModels), sagas depend on a store that is accessed through an adapter.  
+By default the adapter `'default'` will be used.  
+You can reference any adapter from the [ReadModelStoreAdapters](API-Reference#ReadModelStoreAdapters) object.
+
+Example:
+```javascript
+sagas: [
+    {
+        name: 'saga-users',
+        source: require('./sagas/users'),
+        adapter: 'default'
+    }
+]
+```
+
+## ReadModelStoreAdapters
+Example:
+```javascript
+readModelStoreAdapters: {
+    default: {
+        module: Blackrik.ADAPTERS.READMODELSTORE.MySQL
+        args: {
+            host: 'localhost',
+            database: 'readmodelstore',
+            user: 'root',
+            password: 'WOE8V9H0$u.@H2sj3&.gto#1L5qjUoJT' // example password
+        }
+    },
+    MyCustomAdapter: {
+        module: __dirname + '/MyCustomAdapter'
+    },
+}
+```
+
+## EventStoreAdapter
+Example:
+```javascript
+eventStoreAdapter: {
+    module: Blackrik.ADAPTERS.EVENTSTORE.MySQL
+    args: {
+        host: 'localhost',
+        database: 'eventstore',
+        user: 'root',
+        password: 'WOE8V9H0$u.@H2sj3&.gto#1L5qjUoJT' // example password
+    }
+}
+```
+
+## EventBusAdapter
+Example:
+```javascript
+eventBusAdapter: {
+    module: Blackrik.ADAPTERS.EVENTBUS.Kafka
+    args: {
+        brokers: ['localhost:9092']
+    }
+}
+```
+
+## Server
+
+### Config
+
+### Middlewares
+
+### Routes
+
+
+
+
+# Aggregates
+
 ## Commands
 Example:
 ```javascript
@@ -63,17 +176,6 @@ module.exports = {
 ```
 
 # ReadModels
-Example:
-```javascript
-readModels: [
-    {
-        name: 'users',
-        projection: require('./readModels/users.projection'),
-        resolvers: require('./readModels/users.resolvers'),
-        adapter: 'default'
-    }
-]
-```
 
 ## Projection
 Example:
@@ -143,17 +245,6 @@ module.exports = {
 ```
 
 # Sagas
-Example:
-```javascript
-sagas: [
-    {
-        name: 'saga-users',
-        source: require('./sagas/users'),
-        adapter: 'default'
-    }
-]
-```
-
 Example:
 ```javascript
 module.exports = {
