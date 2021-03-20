@@ -185,7 +185,7 @@ An object that acts as a config for the server creation.
 Name | Type | Attribute | Description
 :--- | :--- | :--- | :---
 port | int | default: `3000` | The port the server listens on. If the port is `0`, the operating system will assign an arbitrary unused port
-skipDefaultMiddlewares | boolean | optional<br>default: false | By default Blackrik will add the middlewares [Helmet](https://www.npmjs.com/package/helmet) and [compression](https://www.npmjs.com/package/compression) to the server. You can prevent this by using<br>`skipDefaultMiddlewares: true`
+skipDefaultMiddlewares | boolean | optional<br>default: `false` | By default Blackrik will add the middlewares [Helmet](https://www.npmjs.com/package/helmet) and [compression](https://www.npmjs.com/package/compression) to the server. You can prevent this by using<br>`skipDefaultMiddlewares: true`
 
 ## Middlewares
 An array where each entry represents an [Express](https://expressjs.com/) middleware.  
