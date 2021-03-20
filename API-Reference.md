@@ -2,7 +2,7 @@
 Visibility | Properties
 :---: | :---
 public static |     [ADAPTERS](Blackrik#ADAPTERS)<br>An object with default adapters to use for read models, sagas, event store, event bus
-public static |     [HTTP_METHODS](Blackrik#HTTP_METHODS)<br>Available HTTP methods to use inside `routes` for custom API routes
+public static |     [HTTP_METHODS](Blackrik#HTTP_METHODS)<br>Available HTTP methods to use inside [routes](Config#Routes) for custom API routes
 public static |     [ERRORS](Blackrik#ERRORS)<br>An object containing default errors to throw
 public |     [constructor](Blackrik#constructor)(...configs: object)
 public |     async [start](Blackrik#start)()<br>Initializes the application and starts the server
