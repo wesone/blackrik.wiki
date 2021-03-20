@@ -7,18 +7,44 @@ A specific instance of an aggregate (e.g. an actual user) is identified by `aggr
 A command is a request to change/update an aggregate's state (e.g. update the user's name).  
 It can be triggered through the [HTTP API](HTTP-API#Commands) or locally through [executeCommand](Blackrik#executeCommand).
 
+## Callback
 The actual callback that will be executed will receive 3 parameters.  
 To reject a command (e.g. in case the validation of the payload failed) the callback can throw an [exception](Blackrik#ERRORS)
 
 ### Parameters
 Parameter | Type | Attribute | Description
 :--- | :--- | :--- | :---
-command | object | | 
-state | object | |
-context | object | |
+command | object | | The [command](#Command) to be processed by the callback
+state | object | | The calculated state that is created with the help of the aggregate's projection and that is based on all events that belong to the aggregateId
+context | object | | An object that contains [additional information or helper functions](#Context)
 
 ### Return
-The callback may return an event.
+The callback may return an [event](#Event).
+
+## Command
+The command object contains the following properties:
+Property | Type | Attribute | Description
+:--- | :--- | :--- | :---
+aggregateName | string | | The name of the aggregate
+aggregateId | string | | The aggregateId to identify an aggregate instance
+type | string | | The command to execute
+timestamp | int | | The timestamp of the command issuing
+payload | object | optional<br>default: `null` | An optional payload that contains options or arguments for the command
+
+## Context
+The context is an object that contains additional information or functions
+Property | Type | Attribute | Description
+:--- | :--- | :--- | :---
+blackrik | object | | The [Blackrik instance](Blackrik)
+causationEvent | object | optional | An event that caused this command. If the command returns a new event, the causationEvent will be the event's "parent"
+
+## Event
+The object that may be returned by the command's callback initiates a new event.  
+That event will automatically be assigned to the aggregateId and will be populated with additional information (timestamp, aggregateVersion, ...)
+Property | Type | Attribute | Description
+:--- | :--- | :--- | :---
+type | string | | The type of event
+payload | object | optional<br>default: `null` | An optional payload that contains additional information for the event
 
 Example:
 ```javascript
@@ -54,7 +80,10 @@ module.exports = {
 ```
 
 # Projection
-
+The projection will reduce all events that belong to the aggregateId and the resulting state will be passed to the command's callback.  
+To achieve this, the projection contains a function for each event type of the aggregate.  
+The function will receive the previous state and the event and returns the new state.  
+A projection can also have a function called `init` that returns a starting state. Without an init-function the first state will be an empty object (`{}`).
 
 Example:
 ```javascript
