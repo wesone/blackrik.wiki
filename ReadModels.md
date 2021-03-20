@@ -1,7 +1,24 @@
 # Introduction
-
+A read model is used to efficiently query the current state of the system (e.g. what is the current name of a user).  
+To achieve this, the read model listens to the events created by commands and updates a [store](ReadModelStoreAdapter) accordingly.  
+While a command is just a request to change the state, an event is an actual state change that should be reflected inside the persistence level of the read model.
 
 # Projection
+The projection listens to events and may update the read model's "state".  
+However unlike the aggregate projection, the read model projection persists the state for efficient reading.
+
+## init
+To prepare the persistence, a projection can have a function called `init` that receives the `store` that is used to create tables or update their schemes.  
+
+## Callback
+Each callback function should use the `event` to update the `store`
+
+### Parameters
+Name | Type | Attribute | Description
+:--- | :--- | :--- | :---
+store | object | | An instance of a [read model store adapter](ReadModelStoreAdapter)
+event | object | | The event
+
 Example:
 ```javascript
 module.exports = {
@@ -52,6 +69,20 @@ module.exports = {
 ```
 
 # Resolvers
+Resolvers process the actual queries.
+
+## Callback
+Every callback function will operate on the same store as the projection does.
+
+### Parameters
+Name | Type | Attribute | Description
+:--- | :--- | :--- | :---
+store | object | | An instance of a [read model store adapter](ReadModelStoreAdapter)
+args | object | | An object containing the arguments to perform the query
+
+### Return 
+The callback returns the result of the query
+
 Example:
 ```javascript
 module.exports = {
