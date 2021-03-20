@@ -1,5 +1,18 @@
+# Blackrik
+Visibility | Properties
+:---: | :---
+public static |     [ADAPTERS](Blackrik#ADAPTERS)<br>An object with default adapters to use for read models, sagas, event store, event bus
+public static |     [HTTP_METHODS](Blackrik#HTTP_METHODS)<br>Available HTTP methods to use inside `routes` for custom API routes
+public static |     [ERRORS](Blackrik#ERRORS)<br>An object containing default errors to throw
+public |     [constructor](Blackrik#constructor)(...configs: object)
+public |     async [start](Blackrik#start)()<br>Initializes the application and starts the server
+public |     async [executeCommand](Blackrik#executeCommand)(command: object, causationEvent = null: object)<br>Calls a command
+public |     // async [scheduleCommand](Blackrik#scheduleCommand)()<br>
+public |     async [executeQuery](Blackrik#executeQuery)(readModel: string, resolver: string, query: object)<br>Performs a query on a resolver
+
 # Config
 To create a new Blackrik instance you have to provide a config (`new Blackrik(config)`).
+Optionally you can provide multiple configs that will be merged (`new Blackrik(config1, config2)`).
 A config consists of the following properties:
 
 ## Aggregates
