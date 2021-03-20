@@ -101,7 +101,7 @@ Initializes the application and starts the server.
 
 # executeCommand
 `async executeCommand(command: object, ?causationEvent: object): boolean`  
-Sends a command to an aggregate. 
+Sends a command to an [aggregate](Aggregates#Introduction). 
  
 ### Parameters
 Name| Type | Attribute | Description
@@ -154,7 +154,7 @@ To be implemented...
 
 # executeQuery
 `async executeQuery(readModel: string, resolver: string, ?query: object): mixed`  
-Executes a query on the read model's resolver.
+Executes a query on the [read model's](ReadModels#Introduction) [resolver](ReadModels#Resolver).
 
 ### Parameters
 Name | Type | Attribute | Description
