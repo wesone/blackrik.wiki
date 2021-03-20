@@ -6,9 +6,9 @@ public static |     [HTTP_METHODS](Blackrik#HTTP_METHODS)<br>Available HTTP meth
 public static |     [ERRORS](Blackrik#ERRORS)<br>An object containing default errors to throw
 public |     [constructor](Blackrik#constructor)(...configs: object)
 public |     async [start](Blackrik#start)()<br>Initializes the application and starts the server
-public |     async [executeCommand](Blackrik#executeCommand)(command: object, causationEvent = null: object)<br>Calls a command
+public |     async [executeCommand](Blackrik#executeCommand)(command: object, ?causationEvent: object): boolean<br>Calls a command
 public |     // async [scheduleCommand](Blackrik#scheduleCommand)()<br>
-public |     async [executeQuery](Blackrik#executeQuery)(readModel: string, resolver: string, query: object)<br>Performs a query on a resolver
+public |     async [executeQuery](Blackrik#executeQuery)(readModel: string, resolver: string, ?query: object): mixed<br>Performs a query on a resolver
 
 # Config
 To create a new Blackrik instance you have to provide a config (`new Blackrik(config)`).
