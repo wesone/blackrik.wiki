@@ -1,5 +1,6 @@
 * [Home](Home)
 * [API Reference](API-Reference)
+    * [Blackrik](Blackrik)
     * [Config](Config)
         * [Aggregates](Config#Aggregates)
         * [ReadModels](Config#ReadModels)
