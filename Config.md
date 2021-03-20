@@ -41,7 +41,7 @@ aggregates: [
 
 # ReadModels
 An array of objects where each object represents a read model.  
-Each read model needs to have a unique `name`, a [projection](ReadModels#Projection) and [resolvers](ReadModel#Resolver).  
+Each read model needs to have a unique `name`, a [projection](ReadModels#Projection) and [resolvers](ReadModel#Resolvers).  
 The projection and the resolvers depend on a store that is accessed through an adapter (if your store is a MySQL database, you need an adapter to that database).
 By default the adapter `'default'` will be used.  
 You can reference any adapter from the [ReadModelStoreAdapters](Config#ReadModelStoreAdapters) object.
