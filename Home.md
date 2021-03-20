@@ -25,6 +25,6 @@ A read model will listen to events of an aggregate and will also efficiently bui
 It also has [resolvers](ReadModels#Resolvers) that will use the read model's projection to perform queries (for the client).
 
 ### [Sagas](Sagas)
-Just like read models, sagas will listen to events of an aggregate and execute business logic.  
+Just like read models, sagas will listen to events of an aggregate and execute [business logic](Sagas#Handlers).  
 They are also called process managers.  
-A saga may execute so called "side effects" such as executing other commands, calling external web-services or sending emails.
+A saga may execute so called "[side effects](Sagas#SideEffects)" such as executing other commands, calling external web-services or sending emails.
