@@ -25,9 +25,34 @@ Property | Type | Attribute | Description
 [server.routes](Config#routes) | array | optional | 
 
 # ReadModelStoreAdapter
+Visibility | Property
+:---: | :---
+public |     async [defineTable](ReadModelStoreAdapter#defineTable)()<br>
+public |     async [dropTable](ReadModelStoreAdapter#dropTable)()<br>
+public |     async [insert](ReadModelStoreAdapter#insert)()<br>
+public |     async [update](ReadModelStoreAdapter#update)()<br>
+public |     async [find](ReadModelStoreAdapter#find)()<br>
+public |     async [findOne](ReadModelStoreAdapter#findOne)()<br>
+public |     async [count](ReadModelStoreAdapter#count)()<br>
+public |     async [delete](ReadModelStoreAdapter#delete)()<br>
 
 # EventStoreAdapter
+Visibility | Property
+:---: | :---
+public |     async [init](EventStoreAdapter#init)()<br>
+public |     async [save](EventStoreAdapter#save)()<br>
+public |     async [load](EventStoreAdapter#load)()<br>
 
 # EventBusAdapter
+Visibility | Property
+:---: | :---
+public |     async [init](EventBusAdapter#init)()<br>
+public |     async [start](EventBusAdapter#start)()<br>
+public |     async [subscribe](EventBusAdapter#subscribe)()<br>
+public |     async [publish](EventBusAdapter#publish)()<br>
 
 # HTTP API
+Method| Path
+:--- | :---
+POST |    /commands
+GET |    /query/:readModel/:resolver
