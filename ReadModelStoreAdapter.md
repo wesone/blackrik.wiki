@@ -45,6 +45,9 @@ await store.defineTable(tableName, {
 });
 ```
 
+## dropTable(tableName)
+Deletes the table with `tableName`
+
 ## find(tableName, conditions, queryOptions)
 
 Parameter | Type | Required | Description
@@ -124,3 +127,15 @@ Returns only the first result. Sets `limit:1`to queryOptions
 Convenience method for `find`
 
 Returns the number of results
+
+## insert(tableName, data)
+
+## update(tableName, conditions, data)
+
+## delete(tableName, conditions)
+
+## beginTransaction()
+
+## commit()
+
+## rollback()
