@@ -23,3 +23,11 @@ Property | Type | Attribute | Description
 [server.config](Config#config) | object | optional | 
 [server.middlewares](Config#middlewares) | array | optional | 
 [server.routes](Config#routes) | array | optional | 
+
+# ReadModelStoreAdapter
+
+# EventStoreAdapter
+
+# EventBusAdapter
+
+# HTTP API
