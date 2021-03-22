@@ -27,7 +27,7 @@ Property | Type | Attribute | Description
 :--- | :--- | :--- | :---
 aggregateName | string | | The name of the aggregate
 aggregateId | string | | The aggregateId to identify an aggregate instance
-type | string | | The command to execute
+type | string | | The name of the command to execute
 timestamp | int | | The timestamp of the command issuing
 payload | object | optional<br>default: `null` | An optional payload that contains options or arguments for the command
 
@@ -70,6 +70,8 @@ module.exports = {
             throw new BadRequestError('You can not update your email address');
         if(!payload.name)
             throw new BadRequestError('Please give us your real name');
+        if(payload.name === state.name)
+            throw new BadRequestError('There are no changes');
 
         return {
             type: 'USER_UPDATED',
