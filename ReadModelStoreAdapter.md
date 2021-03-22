@@ -2,7 +2,7 @@
 
 # API
 
-## defineTable
+## defineTable(tableName, fieldDefinitions, options)
 
 Parameter | Type | Required | Description
 :--- | :--- | :--- | :---
@@ -44,3 +44,83 @@ await store.defineTable(tableName, {
   }
 });
 ```
+
+## find(tableName, conditions, queryOptions)
+
+Parameter | Type | Required | Description
+:--- | :--- | :--- | :---
+tableName | string | True | The name of the Table.
+conditions | object | False | An object with conditions. See: [conditions](ReadModelStoreAdapter#conditions)
+queryOptions | object | False | Additional options that affect the query. See: [queryOptions](ReadModelStoreAdapter#queryOptions)
+
+### conditions
+
+A condition can have the following forms:
+- `{fieldName: value}`
+- `{fieldName: {operator}}`
+- `{logicalOperator: [operators]}`
+
+List of operators:
+Operator | Type | Description
+:--- | :--- | :--- 
+$eq | Comparison | a == b
+$ne  | Comparison | a != b
+$gt | Comparison | a > b
+$gte | Comparison | a >= b
+$lt | Comparison | a < b
+$lte | Comparison | a <= b
+$is | Comparison | a IS b
+$isNot | Comparison | a IS NOT b
+$like | Comparison | a LIKE b
+$in | Comparison | a IN [b,c,d]
+$and | Logic | a AND b
+$or | Logic | a OR b
+$not | Logic | !(a AND b)
+$nor | Logic | !(a OR b)
+
+### queryOptions
+
+Key | Type | Description
+:--- | :--- | :---
+fields | array | Select wich fields should be returned. Default is: `*`
+sort | object | Sort result. Object with keys as field name and values with `1` for ascending order and `-1` for descending order.
+limit | number | Limit results to number. 
+offset | number | Offsets results to number.
+distinct | boolean | Select distinct.
+
+### Examples
+
+```javascript
+await store.find(tableName, {
+    createdAt: {
+        $and: {
+            $gt: '2021-12-17 02:24:00',
+            $lte: '2021-12-31 23:59:59',
+        } 
+    },
+    userId,
+},
+{
+    fields: ['userId', 'createdAt', 'name'],
+    sort: {createdAt: -1},
+    limit: 10,
+    offset: 100
+});
+
+await store.find(tableName, {
+    $or: [
+        {name: {$like: 'J%'}, createdAt: {$lte: '2021-12-17 02:24:00'}},
+        {name: {$like: 'H%'}, createdAt: {$gt: '2021-12-17 02:24:00'}}
+    ]
+});
+```
+
+## findOne(tableName, conditions, queryOptions)
+Convenience method for `find`
+
+Returns only the first result. Sets `limit:1`to queryOptions
+
+## count(tableName, conditions, queryOptions)
+Convenience method for `find`
+
+Returns the number of results
