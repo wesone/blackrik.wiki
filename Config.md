@@ -197,6 +197,6 @@ An array of objects where each object represents a route.
 ### Properties
 Name | Type | Attribute | Description
 :--- | :--- | :--- | :---
-method | string | | The HTTP method to use for a request to this route (`all` is also allowed to us every HTTP method, see [HTTP methods](Blackrik#HTTP_METHODS))
+method | string | | The HTTP method to use for a request to this route (`all` is also allowed to use every HTTP method, see [HTTP methods](Blackrik#HTTP_METHODS))
 path | string \| array | | The path or an array of paths to request (it may contain a pattern e.g. `/user/:id` will match `/user/42`, `/user/21`, ...)
 callback | Function | | The callback to execute if the `path` was requested using the HTTP method in `method`
