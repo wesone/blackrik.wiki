@@ -1,14 +1,28 @@
 # Blackrik
-Visibility | Properties
+Visibility | Property
 :---: | :---
 public static |     [ADAPTERS](Blackrik#ADAPTERS)<br>An object with default adapters to use for read models, sagas, event store, event bus
 public static |     [HTTP_METHODS](Blackrik#HTTP_METHODS)<br>Available HTTP methods to use inside [routes](Config#Routes) for custom API routes
 public static |     [ERRORS](Blackrik#ERRORS)<br>An object containing default errors to throw
-public |     [constructor](Blackrik#constructor)(...configs: object)
+public |     [constructor](Blackrik#constructor)(...[configs](Config): object)
 public |     async [start](Blackrik#start)()<br>Initializes the application and starts the server
 public |     async [executeCommand](Blackrik#executeCommand)(command: object, ?causationEvent: object): boolean<br>Calls a command
 public |     // async [scheduleCommand](Blackrik#scheduleCommand)()<br>
 public |     async [executeQuery](Blackrik#executeQuery)(readModel: string, resolver: string, ?query: object): mixed<br>Performs a query on a resolver
+
+# Config
+Property | Type | Attribute | Description
+:--- | :--- | :--- | :---
+[aggregates](Config#aggregates) | array | | 
+[readModels](Config#readModels) | array | | 
+[sagas](Config#sagas) | array | | 
+[readModelStoreAdapters](Config#readModelStoreAdapters) | object | | 
+[eventStoreAdapter](Config#eventStoreAdapter) | object | | 
+[eventBusAdapter](Config#eventBusAdapter) | object | | 
+[server](Config#server) | object | optional | 
+[server.config](Config#config) | object | optional | 
+[server.middlewares](Config#middlewares) | array | optional | 
+[server.routes](Config#routes) | array | optional | 
 
 # Aggregates
 
