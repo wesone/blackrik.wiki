@@ -7,8 +7,8 @@
 Parameter | Type | Required | Description
 :--- | :--- | :--- | :---
 tableName | string | True | The name of the Table it may create.
-fieldDefinitions | object | True | An object containing the names, datatypes and other options for the table fields.
-options | object | False | Options to control the definition behavior. Default: `{triggerReplay: true}`
+fieldDefinitions | object | True | An object containing the names, datatypes and other options for the table fields. See: [fieldDefinitions](ReadModelStoreAdapter#fieldDefinitions)
+options | object | False | Options to control the definition behavior. Default: `{triggerReplay: true}` See: [Options Properties](ReadModelStoreAdapter#options-properties)
 
 ### fieldDefinitions
 
@@ -24,7 +24,7 @@ autoIncrement | Boolean | False | Sets a autoincrement index
 allowNull | Boolean | False | Allows null values
 defaultValue | String\|Number | False | Default value
 
-### options Properties
+### Options Properties
 
 Name | Type | Required | Default | Description
 :--- | :--- | :--- | :--- | :---
