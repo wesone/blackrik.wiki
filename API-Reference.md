@@ -54,5 +54,5 @@ public |     async [publish](EventBusAdapter#publish)()<br>
 # HTTP API
 Method| Path
 :--- | :---
-POST |    /commands
-GET |    /query/:readModel/:resolver
+POST |    [/commands](HTTP-API#Commands)
+GET |    [/query/:readModel/:resolver](HTTP-API#Query)
