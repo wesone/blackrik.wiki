@@ -19,7 +19,7 @@ A config can have the following properties:
 }
 ```
 
-# Aggregates
+# aggregates
 An array of objects where each object represents an aggregate.  
 Each aggregate needs to have a unique `name`, [commands](Aggregates#Commands) and a [projection](Aggregates#Projection).  
 
@@ -39,7 +39,7 @@ aggregates: [
 ]
 ```
 
-# ReadModels
+# readModels
 An array of objects where each object represents a read model.  
 Each read model needs to have a unique `name` (that may be equal to a corresponding aggregate), a [projection](ReadModels#Projection) and [resolvers](ReadModel#Resolvers).  
 The projection and the resolvers depend on a store that is accessed through an adapter (if your store is a MySQL database, you need an adapter to that database).
@@ -63,7 +63,7 @@ readModels: [
 ]
 ```
 
-# Sagas
+# sagas
 An array of objects where each object represents a saga (also called process manager).  
 Each saga needs to have a `name` (that may be equal to a corresponding aggregate) and a `source`.   
 Just like [read models](Config#ReadModels), sagas depend on a store that is accessed through an adapter.  
@@ -81,7 +81,7 @@ sagas: [
 ]
 ```
 
-# ReadModelStoreAdapters
+# readModelStoreAdapters
 An object that contains the read model store adapters that are available to the application. 
 Each adapter has the properties `module` and `args`.  
 Refer to [read model store adapter](ReadModelStoreAdapter) to see how to create a read model store adapter.
@@ -108,7 +108,7 @@ readModelStoreAdapters: {
 }
 ```
 
-# EventStoreAdapter
+# eventStoreAdapter
 An object that has the properties `module` and `args`.  
 Refer to [event store adapter](EventStoreAdapter) to see how to create an event store adapter.
 
@@ -129,7 +129,7 @@ eventStoreAdapter: {
 }
 ```
 
-# EventBusAdapter
+# eventBusAdapter
 An object that has the properties `module` and `args`.  
 Refer to [event bus adapter](EventBusAdapter) to see how to create an event bus adapter.
 
@@ -147,7 +147,7 @@ eventBusAdapter: {
 }
 ```
 
-# Server
+# server
 Blackrik utilizes [Express](https://expressjs.com/) as a server and you are able to affect the creation of the server by using the `server` property.
 
 Example:
@@ -186,11 +186,11 @@ Name | Type | Attribute | Description
 port | int | default: `3000` | The port the server listens on. If the port is `0`, the operating system will assign an arbitrary unused port
 skipDefaultMiddlewares | boolean | optional<br>default: `false` | By default Blackrik will add the middlewares [Helmet](https://www.npmjs.com/package/helmet) and [compression](https://www.npmjs.com/package/compression) to the server. You can prevent this by using<br>`skipDefaultMiddlewares: true`
 
-## Middlewares
+## middlewares
 An array where each entry represents an [Express](https://expressjs.com/) middleware.  
 A middleware can either be a `Function` or an array of the form `[path: string, ...functions: Function]` (to execute a middleware or multiple middlewares only if a specific path was requested).
 
-## Routes
+## routes
 An array of objects where each object represents a route.  
 
 ### Properties
