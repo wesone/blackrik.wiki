@@ -154,6 +154,9 @@ Just like [executeCommand](#executeCommand), but it will execute the command at 
 It is not guaranteed that the command will execute at the exact specified point in time.  
 Under the hood scheduleCommand is implemented using [setTimeout](https://nodejs.org/api/timers.html#timers_settimeout_callback_delay_args).
 
+### Return
+`true` if the command was successfully scheduled.
+
 # executeQuery
 `async executeQuery(readModel: string, resolver: string, ?query: object): mixed`  
 Executes a query on the [read model's](ReadModels#Introduction) [resolver](ReadModels#Resolver).
