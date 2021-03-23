@@ -7,7 +7,7 @@ public static |     [ERRORS](Blackrik#ERRORS)<br>An object containing default er
 public |     [constructor](Blackrik#constructor)(...[configs](Config): object)
 public |     async [start](Blackrik#start)()<br>Initializes the application and starts the server
 public |     async [executeCommand](Blackrik#executeCommand)(command: object, ?causationEvent: object): boolean<br>Calls a command
-public |     async [scheduleCommand](Blackrik#scheduleCommand)(timestamp: number, command: object, ?causationEvent: object)<br>Delays a command execution
+public |     async [scheduleCommand](Blackrik#scheduleCommand)(timestamp: number, command: object, ?causationEvent: object): boolean<br>Delays a command execution
 public |     async [executeQuery](Blackrik#executeQuery)(readModel: string, resolver: string, ?query: object): mixed<br>Performs a query on a resolver
 
 # Config
