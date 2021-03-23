@@ -41,7 +41,7 @@ aggregates: [
 
 # ReadModels
 An array of objects where each object represents a read model.  
-Each read model needs to have a unique `name`, a [projection](ReadModels#Projection) and [resolvers](ReadModel#Resolvers).  
+Each read model needs to have a unique `name` (that may be equal to a corresponding aggregate), a [projection](ReadModels#Projection) and [resolvers](ReadModel#Resolvers).  
 The projection and the resolvers depend on a store that is accessed through an adapter (if your store is a MySQL database, you need an adapter to that database).
 By default the adapter `'default'` will be used.  
 You can reference any adapter from the [ReadModelStoreAdapters](Config#ReadModelStoreAdapters) object.
@@ -50,14 +50,14 @@ Example:
 ```javascript
 readModels: [
     {
-        name: 'users',
-        projection: require('./readModels/users.projection'),
-        resolvers: require('./readModels/users.resolvers'),
+        name: 'user',
+        projection: require('./readModels/user.projection'),
+        resolvers: require('./readModels/user.resolvers'),
     },
     {
-        name: 'projects',
-        projection: require('./readModels/projects.projection'),
-        resolvers: require('./readModels/projects.resolvers'),
+        name: 'project',
+        projection: require('./readModels/project.projection'),
+        resolvers: require('./readModels/project.resolvers'),
         adapter: 'MyCustomAdapter'
     }
 ]
@@ -65,8 +65,7 @@ readModels: [
 
 # Sagas
 An array of objects where each object represents a saga (also called process manager).  
-Each saga needs to have a `name` and a `source`.  
-The name needs to be unique across all sagas and read models.  
+Each saga needs to have a `name` (that may be equal to a corresponding aggregate) and a `source`.   
 Just like [read models](Config#ReadModels), sagas depend on a store that is accessed through an adapter.  
 By default the adapter `'default'` will be used.  
 You can reference any adapter from the [ReadModelStoreAdapters](Config#ReadModelStoreAdapters) object.
@@ -75,8 +74,8 @@ Example:
 ```javascript
 sagas: [
     {
-        name: 'saga-users',
-        source: require('./sagas/users'),
+        name: 'user',
+        source: require('./sagas/user'),
         adapter: 'default'
     }
 ]
