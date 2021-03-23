@@ -14,7 +14,7 @@ const eventStore = new EventStore({
 Initializes the adapter. Creates a connection to the database server. Creates a new database, if necessary. Checks the schema of the event table, if it already exists. Creates a new event table, if necessary.
 
 ### Return
-`true` if the initialization was successful. Otherwise `false`. Possibly an error is thrown.
+`true` if the initialization was successful. Otherwise it throws an error.
 
 # save
 `save(event: object): int`  
