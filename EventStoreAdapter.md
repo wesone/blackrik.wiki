@@ -12,11 +12,22 @@ const eventStore = new EventStore({
 # init
 `init(): boolean`
 Initializes the adapter. Creates a connection to the database server. Creates a new database, if necessary. Checks the schema of the event table, if it already exists. Creates a new event table, if necessary.
-Returns true if the initialization was successful. Otherwise false is returned. Possibly an error is thrown.
+
+### Return
+`true` if the initialization was successful. Otherwise `false`. Possibly an error is thrown.
 
 # save
 `save(event: object): int`
-Saves the event passed to it and returns the ID it got in the database.
+Saves the event passed to it.
+
+### Parameters
+Name| Type | Attribute | Description
+:--- | :--- | :--- | :---
+event | object | | The event to be saved.
+
+### Return
+`int` The ID that the event got in the database.
+
 Example:
 ```javascript
 const Event = require('./src/core/Event');
@@ -36,6 +47,15 @@ console.log(result);
 # load
 `load(filter: object): array`
 Fetches all events from the EventStore that match the passed filters.
+
+### Parameters
+Name| Type | Attribute | Description
+:--- | :--- | :--- | :---
+filter | object | | One object with all conditions 
+
+### Return
+An array with all possible events.
+
 Example:
 ```javascript
 const result = await eventStore.load({
@@ -54,6 +74,8 @@ console.log(result);
 ```
 
 # close
-`close(): boolean`
+`close(): boolean`  
 Securely closes all open connections to the database server.
-Returns true if the connections are closed successful. Otherwise false is returned. Possibly an error is thrown.
+
+### Return
+`true` if the connections are closed successful. Otherwise `false`. Possibly an error is thrown.
