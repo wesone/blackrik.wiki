@@ -54,7 +54,7 @@ Name| Type | Attribute | Description
 filter | object | | One object with all conditions 
 
 ### Return
-An array with all possible events.
+An `array` with all possible events.
 
 Example:
 ```javascript
