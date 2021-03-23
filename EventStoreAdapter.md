@@ -1,6 +1,6 @@
 # constructor
-`constructor(config: object)`
-Creates a new EventStore instance based on the provided [config](Config). 
+`constructor(config: object)`  
+Creates a new EventStore instance based on the provided [config](Config).  
 Example:
 ```javascript
 const EventStore = require('./src/adapters/eventstore-mysql');
