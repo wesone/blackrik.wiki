@@ -10,14 +10,14 @@ const eventStore = new EventStore({
 ```
 
 # init
-`init(): boolean`
+`init(): boolean`  
 Initializes the adapter. Creates a connection to the database server. Creates a new database, if necessary. Checks the schema of the event table, if it already exists. Creates a new event table, if necessary.
 
 ### Return
 `true` if the initialization was successful. Otherwise `false`. Possibly an error is thrown.
 
 # save
-`save(event: object): int`
+`save(event: object): int`  
 Saves the event passed to it.
 
 ### Parameters
@@ -45,7 +45,7 @@ console.log(result);
 ```
 
 # load
-`load(filter: object): array`
+`load(filter: object): array`  
 Fetches all events from the EventStore that match the passed filters.
 
 ### Parameters
