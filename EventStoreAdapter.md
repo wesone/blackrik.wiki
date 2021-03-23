@@ -23,7 +23,7 @@ Saves the event passed to it.
 ### Parameters
 Name| Type | Attribute | Description
 :--- | :--- | :--- | :---
-event | object | | The event to be saved.
+event | object | | The event to be saved
 
 ### Return
 `int` The ID that the event got in the database.
