@@ -26,7 +26,7 @@ Name| Type | Attribute | Description
 event | object | | The event to be saved
 
 ### Return
-`int` The ID that the event got in the database.
+The ID as `int` that the event got in the database.
 
 Example:
 ```javascript
