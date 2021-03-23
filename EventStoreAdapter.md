@@ -45,7 +45,7 @@ console.log(result);
 ```
 
 # load
-`load(filter: object): array`  
+`load(filter: object): object`  
 Fetches all events from the EventStore that match the passed filters.
 
 ### Parameters
@@ -54,7 +54,9 @@ Name| Type | Attribute | Description
 filter | object | | One object with all conditions 
 
 ### Return
-An `array` with all possible events.
+An `object` with two keys.
+The key `events` contains an array with all possible events.
+The key `cursor` contains an `int` which can be used for scrolling.
 
 Example:
 ```javascript
