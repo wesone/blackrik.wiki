@@ -149,8 +149,10 @@ catch(e)
 ```
 
 # scheduleCommand
-`async scheduleCommand()`  
-To be implemented...
+`async scheduleCommand(timestamp: number, command: object, ?causationEvent: object)`  
+Just like [executeCommand](#executeCommand), but it will execute the command at the specified timestamp.  
+It is not guaranteed that the command will execute at the exact specified point in time.  
+Under the hood scheduleCommand is implemented using [setTimeout](https://nodejs.org/api/timers.html#timers_settimeout_callback_delay_args).
 
 # executeQuery
 `async executeQuery(readModel: string, resolver: string, ?query: object): mixed`  
