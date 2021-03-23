@@ -1,1 +1,59 @@
-# Introduction
+# constructor
+`constructor(config: object)`
+Creates a new EventStore instance based on the provided [config](Config). 
+Example:
+```javascript
+const EventStore = require('./src/adapters/eventstore-mysql');
+const eventStore = new EventStore({
+    // ...
+});
+```
+
+# init
+`init(): boolean`
+Initializes the adapter. Creates a connection to the database server. Creates a new database, if necessary. Checks the schema of the event table, if it already exists. Creates a new event table, if necessary.
+Returns true if the initialization was successful. Otherwise false is returned. Possibly an error is thrown.
+
+# save
+`save(event: object): int`
+Saves the event passed to it and returns the ID it got in the database.
+Example:
+```javascript
+const Event = require('./src/core/Event');
+const event = new Event({
+    aggregateId: 'testAggregateId',
+    aggregateVersion: 0,
+    type: 'testType',
+    timestamp: Date.now(),
+    correlationId: 'testCorrelationId',
+    causationId: 'testCausationId',
+    payload: JSON.stringify({ test: 'testPayload'})
+});
+const result = await eventStore.save(event.toJSON());
+console.log(result);
+```
+
+# load
+`load(filter: object): array`
+Fetches all events from the EventStore that match the passed filters.
+Example:
+```javascript
+const result = await eventStore.load({
+    aggregateIds: [
+        'testAggregateId'
+    ],
+    types: [
+        'testType'
+    ],
+    since: 1615878000000,
+    until: Date.now(),
+    limit: 5,
+    cursor: null
+});
+console.log(result);
+```
+
+# close
+`close(): boolean`
+Securely closes all open connections to the database server.
+Returns true if the connections are closed successful. Otherwise false is returned. Possibly an error is thrown.
