@@ -80,4 +80,4 @@ console.log(result);
 Securely closes all open connections to the database server.
 
 ### Return
-`true` if the connections are closed successful. Otherwise `false`. Possibly an error is thrown.
+`true` if the connections are closed successful. Otherwise it throws an error.
