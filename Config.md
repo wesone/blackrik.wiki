@@ -81,6 +81,16 @@ sagas: [
 ]
 ```
 
+# adapter
+The framework needs a store for it's core stuff (e.g. to persist [scheduled commands](Blackrik#schedulecommand)).  
+The specified adapter needs to be the name of one of the stores from the [readModelStoreAdapters](#readModelStoreAdapters) object.  
+By default the adapter `'default'` will be used. 
+
+Example:
+```javascript
+adapter: 'MyCustomAdapter'
+```
+
 # readModelStoreAdapters
 An object that contains the read model store adapters that are available to the application. 
 Each adapter has the properties `module` and `args`.  
