@@ -16,6 +16,7 @@ Property | Type | Attribute | Description
 [aggregates](Config#aggregates) | array | | 
 [readModels](Config#readModels) | array | | 
 [sagas](Config#sagas) | array | | 
+[adapter](Config#adapter) | string | | 
 [readModelStoreAdapters](Config#readModelStoreAdapters) | object | | 
 [eventStoreAdapter](Config#eventStoreAdapter) | object | | 
 [eventBusAdapter](Config#eventBusAdapter) | object | | 
