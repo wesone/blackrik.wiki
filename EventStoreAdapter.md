@@ -1,13 +1,5 @@
-# constructor
-`constructor(config: object)`  
-Creates a new EventStore instance based on the provided [config](Config).  
-Example:
-```javascript
-const EventStore = require('./src/adapters/eventstore-mysql');
-const eventStore = new EventStore({
-    // ...
-});
-```
+# Introduction
+
 
 # init
 `init(): boolean`  
@@ -49,14 +41,24 @@ console.log(result);
 Fetches all events from the EventStore that match the passed filters.
 
 ### Parameters
-Name| Type | Attribute | Description
+Name | Type | Attribute | Description
 :--- | :--- | :--- | :---
-filter | object | | One object with all conditions 
+filter | `object` | | One object with all conditions
+
+### Filter
+Key | Type | Attribute | Description
+:--- | :--- | :--- | :---
+aggregateIds | `array` | optional | An array of strings with the wanted aggregate IDs
+types | `array` | optional | An array of strings with the wanted types
+since | `int` | optional | A timestamp to exclude older events 
+until | `int` | optional | A timestamp to exclude more recent events
+limit | `int` | optional if cursor is not used | The number of events to be returned
+cursor | `int\|null` | optional | The cursor to scroll if you use a limit
 
 ### Return
-An `object` with two keys.
-The key `events` contains an array with all possible events.
-The key `cursor` contains an `int` which can be used for scrolling.
+An `object` with the keys `events` and `cursor`.  
+The key `events` contains an `array` with all possible events.
+The key `cursor` contains an `int` which specifies the next value to scroll.
 
 Example:
 ```javascript
@@ -78,6 +80,11 @@ console.log(result);
 # close
 `close(): boolean`  
 Securely closes all open connections to the database server.
+
+Example:
+```javascript
+await eventStore.close();
+```
 
 ### Return
 `true` if the connections are closed successful. Otherwise it throws an error.
