@@ -5,6 +5,7 @@
         * [aggregates](Config#aggregates)
         * [readModels](Config#readModels)
         * [sagas](Config#sagas)
+        * [adapter](Config#adapter)
         * [readModelStoreAdapters](Config#readModelStoreAdapters)
         * [eventStoreAdapter](Config#eventStoreAdapter)
         * [eventBusAdapter](Config#eventBusAdapter)
