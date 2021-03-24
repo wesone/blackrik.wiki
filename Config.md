@@ -8,6 +8,7 @@ A config can have the following properties:
     aggregates: [],
     readModels: [],
     sagas: [],
+    adapter: 'default',
     readModelStoreAdapters: {},
     eventStoreAdapter: {},
     eventBusAdapter: {},
