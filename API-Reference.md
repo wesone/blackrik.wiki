@@ -47,10 +47,10 @@ public |     async [load](EventStoreAdapter#load)(filter: object): object<br>Loa
 # EventBusAdapter
 Visibility | Property
 :---: | :---
-public |     async [init](EventBusAdapter#init)()<br>
-public |     async [start](EventBusAdapter#start)()<br>
-public |     async [subscribe](EventBusAdapter#subscribe)()<br>
-public |     async [publish](EventBusAdapter#publish)()<br>
+public |     async [init](EventBusAdapter#init)()<br>Initializes the adapter
+public |     async [start](EventBusAdapter#start)()<br>Starts the event bus
+public |     async [subscribe](EventBusAdapter#subscribe)(name: string, type: string, callback: Function)<br>Subscribes to an event
+public |     async [publish](EventBusAdapter#publish)(name: string, event: object): boolean<br>Publishes an event
 
 # HTTP API
 Method| Path
