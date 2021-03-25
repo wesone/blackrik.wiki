@@ -1,5 +1,7 @@
 # Introduction
+The event store is a place where all events are persisted.
 
+Every adapter needs to expose a function that takes an options object as argument and returns an object (or a class instance) with the following functions.
 
 # init
 `async init()`  
