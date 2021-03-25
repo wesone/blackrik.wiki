@@ -40,9 +40,9 @@ public |     async [delete](ReadModelStoreAdapter#delete)()<br>
 # EventStoreAdapter
 Visibility | Property
 :---: | :---
-public |     async [init](EventStoreAdapter#init)()<br>
-public |     async [save](EventStoreAdapter#save)()<br>
-public |     async [load](EventStoreAdapter#load)()<br>
+public |     async [init](EventStoreAdapter#init)()<br>Initializes the adapter
+public |     async [save](EventStoreAdapter#save)(event: object): int<br>Saves an event
+public |     async [load](EventStoreAdapter#load)(filter: object): object<br>Loads events
 
 # EventBusAdapter
 Visibility | Property
