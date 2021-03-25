@@ -1,4 +1,7 @@
 # Introduction
+An event bus is used to handle messaging. It can be used to send events across multiple servers.
+ 
+Every adapter needs to expose a function that takes an options object as argument and returns an object (or a class instance) with the following functions.
 
 # init
 `async init()`  
