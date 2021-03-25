@@ -2,83 +2,79 @@
 
 
 # init
-`init(): boolean`  
-Initializes the adapter. Creates a connection to the database server. Creates a new database, if necessary. Checks the schema of the event table, if it already exists. Creates a new event table, if necessary.
-
-### Return
-`true` if the initialization was successful. Otherwise it throws an error.
+`async init()`  
+Initializes the adapter.
 
 # save
-`save(event: object): int`  
+`async save(event: object): int`  
 Saves the event passed to it.
-
-### Parameters
-Name| Type | Attribute | Description
-:--- | :--- | :--- | :---
-event | object | | The event to be saved
-
-### Return
-The ID as `int` that the event got in the database.
-
-Example:
-```javascript
-const Event = require('./src/core/Event');
-const event = new Event({
-    aggregateId: 'testAggregateId',
-    aggregateVersion: 0,
-    type: 'testType',
-    timestamp: Date.now(),
-    correlationId: 'testCorrelationId',
-    causationId: 'testCausationId',
-    payload: JSON.stringify({ test: 'testPayload'})
-});
-const result = await eventStore.save(event.toJSON());
-console.log(result);
-```
-
-# load
-`load(filter: object): object`  
-Fetches all events from the EventStore that match the passed filters.
 
 ### Parameters
 Name | Type | Attribute | Description
 :--- | :--- | :--- | :---
-filter | `object` | | One object with all conditions
-
-### Filter
-Key | Type | Attribute | Description
-:--- | :--- | :--- | :---
-aggregateIds | `array` | optional | An array of strings with the wanted aggregate IDs
-types | `array` | optional | An array of strings with the wanted types
-since | `int` | optional | A timestamp to exclude older events 
-until | `int` | optional | A timestamp to exclude more recent events
-limit | `int` | optional if cursor is not used | The number of events to be returned
-cursor | `int\|null` | optional | The cursor to scroll if you use a limit
+event | object | | The event to be saved
 
 ### Return
-An `object` with the keys `events` and `cursor`.  
-The key `events` contains an `array` with all possible events.
-The key `cursor` contains an `int` which specifies the next value to scroll.
+The position of the event inside the event store.
 
 Example:
 ```javascript
-const result = await eventStore.load({
+const position = await eventStore.save({
+    aggregateId: '4233fb22-76eb-4b8f-9b34-8fdcb994e370',
+    aggregateVersion: 0,
+    type: 'ANSWER_CREATED',
+    timestamp: Date.now(),
+    correlationId: '4233fb22-76eb-4b8f-9b34-8fdcb994e370',
+    causationId: null,
+    payload: {
+        answer: 42
+    }
+});
+```
+
+# load
+`async load(filter: object): object`  
+Loads all events from the event store that match the passed filter.
+
+### Parameters
+Name | Type | Attribute | Description
+:--- | :--- | :--- | :---
+filter | object | | An object containing [conditions](#Filter)
+
+### Filter
+Property | Type | Attribute | Description
+:--- | :--- | :--- | :---
+aggregateIds | array | optional | An array of strings with the desired aggregate IDs
+types | array | optional | An array of strings with the desired event types
+since | int | optional | To exclude events with a `timestamp` < `since`
+until | int | optional | To exclude events with a `timestamp` >= `until`
+limit | int | optional | To limit the number of returned events
+cursor | mixed \| null | optional | A cursor to scroll the result if a limit was used
+
+### Return
+An `object` containing keys `events` and `cursor`.  
+The key `events` contains an `array` with all possible events.
+The key `cursor` can be passed to another call to scroll the result.
+
+Example:
+```javascript
+const {events, cursor} = await eventStore.load({
     aggregateIds: [
-        'testAggregateId'
+        '4233fb22-76eb-4b8f-9b34-8fdcb994e370'
     ],
     types: [
-        'testType'
+        'ANSWER_CREATED',
+        'ANSWER_UPDATED'
     ],
-    since: 1615878000000,
+    since: Date.now() - 1000*60*60*24,
     until: Date.now(),
     limit: 5,
     cursor: null
 });
-console.log(result);
 ```
 
 # close
-`close(): boolean`  
+`async close(): boolean`  
 Securely closes all open connections to the database server.
 
 Example:
@@ -87,4 +83,4 @@ await eventStore.close();
 ```
 
 ### Return
-`true` if the connections are closed successful. Otherwise it throws an error.
+`true` if the connections were closed successfully. Otherwise it throws an error.
