@@ -57,5 +57,5 @@ The side effects are just a bunch of user defined functions that the handlers ca
 There are default side effects that are available:
 Property | Type | Attribute | Description
 :--- | :--- | :--- | :---
-[executeCommand](Blackrik#executeCommand) | function | | Calls a command
-[scheduleCommand](Blackrik#scheduleCommand) | function | | Delays a command execution
+[executeCommand](Blackrik#executeCommand) | Function | | Calls a command
+[scheduleCommand](Blackrik#scheduleCommand) | Function | | Delays a command execution
