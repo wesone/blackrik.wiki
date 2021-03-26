@@ -28,18 +28,10 @@ module.exports = {
                 type: 'uuid',
                 primaryKey: true
             },
-            email: {
-                type: 'String'
-            },
-            name: {
-                type: 'String'
-            },
-            createdAt: {
-                type: 'Date'
-            },
-            updatedAt: {
-                type: 'Date'
-            }
+            email: 'String',
+            name: 'String',
+            createdAt: 'Date',
+            updatedAt: 'Date'
         });
     },
     'USER_CREATED': async (store, event) => {
