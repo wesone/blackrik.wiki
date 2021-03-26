@@ -8,7 +8,7 @@ Defines a table and it's structure. It will remove and recreate existing tables 
 Name | Type | Attribute | Description
 :--- | :--- | :--- | :---
 name | string | | The name of the table to create.
-scheme | object | | An object containing the names, datatypes and other options for the table fields. See: [scheme](#scheme)
+scheme | object | | An object containing the fields and their configuration. See: [scheme](#scheme)
 options | object | optional | Options to control the definition behavior. See: [options](#options)
 
 ### Return
@@ -17,20 +17,22 @@ options | object | optional | Options to control the definition behavior. See: [
 Example:
 ```javascript
 await store.defineTable(tableName, {
-  id: {
-    type: 'uuid',
-    primaryKey: true
-  },
-  test: {
-    type: 'String',
-  }
+    id: {
+        type: 'uuid',
+        primaryKey: true
+    },
+    test: {
+        type: 'String',
+    },
+    test2: 'Number'
 });
 ```
 
 ## scheme
+Each key is the name of a field with a value that is either the data type of the field (as string) or an object describing the field:
 Property | Type | Attribute | Description
 :--- | :--- | :--- | :---
-type | string | | The field's datatype. Can be one of the following:<br>`Boolean` true or false<br>`Date` Dates like JavaScript Date objects<br>`JSON` Objects that can be JSON serialized<br>`Number` Positive or negative float or integer<br>`String` Strings with a max length of 512 characters<br>`Text` Strings of indefinite length<br>`uuid` Strings 36 characters
+type | string | | The field's data type. Can be one of the following:<br>`Boolean` true or false<br>`Date` Dates like JavaScript Date objects<br>`JSON` Objects that can be JSON serialized<br>`Number` Positive or negative float or integer<br>`String` Strings with a max length of 512 characters<br>`Text` Strings of indefinite length<br>`uuid` Strings with 36 characters
 primaryKey | boolean | optional | Sets the field as Primary key
 unique | boolean | optional | Sets the field to be unique across all entries
 
