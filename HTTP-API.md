@@ -17,7 +17,7 @@ type | string | | The name of the command to execute
 payload | object | optional | An optional payload that contains options or arguments for the command
 
 Example:
-```
+```sh
 curl -X POST \
 -H "Content-Type: application/json" \
 -d "{\"aggregateName\": \"user\", \"aggregateId\": \"219de538-9936-4362-b29f-c5f57768f342\", \"type\": \"create\", \"payload\": {\"name\": \"John Doe\"}}" \
@@ -36,7 +36,7 @@ The name of the read model.
 The [resolver](ReadModels#Resolvers) of the read model.
 
 Example:
-```
+```sh
 curl -X GET\
 "http://localhost:3000/query/user/get?id=219de538-9936-4362-b29f-c5f57768f342"
 ```
