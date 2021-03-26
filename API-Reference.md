@@ -13,17 +13,17 @@ public |     async [executeQuery](Blackrik#executeQuery)(readModel: string, reso
 # Config
 Property | Type | Attribute | Description
 :--- | :--- | :--- | :---
-[aggregates](Config#aggregates) | array | | 
-[readModels](Config#readModels) | array | | 
-[sagas](Config#sagas) | array | | 
-[adapter](Config#adapter) | string | optional<br>default: `'default'` | 
-[readModelStoreAdapters](Config#readModelStoreAdapters) | object | | 
-[eventStoreAdapter](Config#eventStoreAdapter) | object | | 
-[eventBusAdapter](Config#eventBusAdapter) | object | | 
-[server](Config#server) | object | optional | 
-[server.config](Config#config) | object | optional | 
-[server.middlewares](Config#middlewares) | array | optional | 
-[server.routes](Config#routes) | array | optional | 
+[aggregates](Config#aggregates) | array | | An array of aggregate definitions
+[readModels](Config#readModels) | array | | An array of read model definitions
+[sagas](Config#sagas) | array | | An array of saga definitions
+[adapter](Config#adapter) | string | optional<br>default: `'default'` | A read model adapter to be used by the framework
+[readModelStoreAdapters](Config#readModelStoreAdapters) | object | | An object containing available read model store adapter definitions
+[eventStoreAdapter](Config#eventStoreAdapter) | object | | An event store adapter definition
+[eventBusAdapter](Config#eventBusAdapter) | object | | An event bus adapter definition
+[server](Config#server) | object | optional | An object containing additional properties for the server
+[server.config](Config#config) | object | optional | A config used by the server
+[server.middlewares](Config#middlewares) | array | optional | An array of middlewares for the server
+[server.routes](Config#routes) | array | optional | An array of additional routes
 
 # ReadModelStoreAdapter
 Visibility | Property
@@ -53,7 +53,7 @@ public |     async [subscribe](EventBusAdapter#subscribe)(name: string, type: st
 public |     async [publish](EventBusAdapter#publish)(name: string, event: object): boolean<br>Publishes an event
 
 # HTTP API
-Method| Path
-:--- | :---
-POST |    [/commands](HTTP-API#Commands)
-GET |    [/query/:readModel/:resolver](HTTP-API#Query)
+Method| Path | Description
+:--- | :--- | :---
+POST |    [/commands](HTTP-API#Commands) | To execute commands via HTTP
+GET |    [/query/:readModel/:resolver](HTTP-API#Query) | To query read models via HTTP
