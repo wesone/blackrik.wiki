@@ -1,43 +1,25 @@
 # Introduction
 
-# API
+# defineTable
+`async defineTable(name: string, scheme: options, ?options: options): boolean`  
+Defines a table and it's structure. It will remove and recreate existing tables if their scheme changed.
 
-## defineTable(tableName, fieldDefinitions, options)
-
-Parameter | Type | Required | Description
+### Parameters
+Name | Type | Attribute | Description
 :--- | :--- | :--- | :---
-tableName | string | True | The name of the Table it may create.
-fieldDefinitions | object | True | An object containing the names, datatypes and other options for the table fields. See: [fieldDefinitions](ReadModelStoreAdapter#fieldDefinitions)
-options | object | False | Options to control the definition behavior. Default: `{triggerReplay: true}` See: [Options Properties](ReadModelStoreAdapter#options-properties)
+name | string | | The name of the table to create.
+scheme | object | | An object containing the names, datatypes and other options for the table fields. See: [scheme](#scheme)
+options | object | optional | Options to control the definition behavior. See: [options](#options)
 
-### fieldDefinitions
+### Return
+`true` if the table was created which means that the table did not exist or the scheme was changed. Otherwise `false`.
 
-`fieldDefinitions` consist of key/object pairs.
-The key is the name of field/Column
-
-Key | Type | Required | Description
-:--- | :--- | :--- | :---
-type | string | True | Type of the field. Can be one of the following: `String`, `Text`, `Boolean`, `Integer`, `Bigint`, `Float`, `Double`, `Date`, `Timestamp`, `uuid`
-primaryKey | Boolean | False | Sets the field as Primary key
-unique | Boolean | False | Sets a unique index
-autoIncrement | Boolean | False | Sets a autoincrement index
-allowNull | Boolean | False | Allows null values
-defaultValue | String\|Number | False | Default value
-
-### Options Properties
-
-Name | Type | Required | Default | Description
-:--- | :--- | :--- | :--- | :---
-triggerReplay | boolean | False | True | If set to True, the adapter will check the table and compares the current table schema with the provided `fieldDefinitions`. If the adapter detects a change, it will drop and recreates the table with the new `fieldDefinitions`. When the `defineTable` method is called inside the readModel `init` method, Blackrik will then trigger a replay. Set `triggerReplay` to `false`, if you only want to create the table if it not exists.
-
-### Example
-
+Example:
 ```javascript
 await store.defineTable(tableName, {
   id: {
-    type: 'Integer',
-    primaryKey: true,
-    autoIncrement: true,
+    type: 'uuid',
+    primaryKey: true
   },
   test: {
     type: 'String',
@@ -45,19 +27,65 @@ await store.defineTable(tableName, {
 });
 ```
 
-## dropTable(tableName)
-Deletes the table with `tableName`
-
-## find(tableName, conditions, queryOptions)
-
-Parameter | Type | Required | Description
+## scheme
+Property | Type | Attribute | Description
 :--- | :--- | :--- | :---
-tableName | string | True | The name of the Table.
-conditions | object | False | An object with conditions. See: [conditions](ReadModelStoreAdapter#conditions)
-queryOptions | object | False | Additional options that affect the query. See: [queryOptions](ReadModelStoreAdapter#queryOptions)
+type | string | | The field's datatype. Can be one of the following:<br>`Boolean` true or false<br>`Date` Dates like JavaScript Date objects<br>`JSON` Objects that can be JSON serialized<br>`Number` Positive or negative float or integer<br>`String` Strings with a max length of 512 characters<br>`Text` Strings of indefinite length<br>`uuid` Strings 36 characters
+primaryKey | boolean | optional | Sets the field as Primary key
+unique | boolean | optional | Sets the field to be unique across all entries
 
-### conditions
+## options
+Property | Type | Attribute | Description
+:--- | :--- | :--- | :---
+| - | | | 
 
+# dropTable
+`async dropTable(name: string)`  
+Deletes the table with the name `name`.
+
+# find
+`async find(name: string, ?conditions: object, ?queryOptions: object): array`  
+Loads entries from the store.
+
+### Parameters
+Name | Type | Attribute | Description
+:--- | :--- | :--- | :---
+name | string | | The name of the table
+conditions | object | optional | An object with conditions to describe the query. See: [conditions](#conditions)
+queryOptions | object | optional | Additional options that affect the query. See: [queryOptions](#queryOptions)
+
+### Return
+`array` of objects
+
+Example:
+```javascript
+await store.find('Users',
+    {
+        createdAt: {
+            $and: {
+                $gt: '2021-12-17 02:24:00',
+                $lte: '2021-12-31 23:59:59',
+            } 
+        }
+    },
+    {
+        fields: ['userId', 'createdAt', 'name'],
+        sort: [
+            ['createdAt', 'asc']
+        ],
+        limit: 10,
+        offset: 100
+    }
+);
+await store.find('Users', {
+    $or: [
+        {name: {$like: 'J%'}, createdAt: {$lte: '2021-12-17 02:24:00'}},
+        {name: {$like: 'H%'}, createdAt: {$gt: '2021-12-17 02:24:00'}}
+    ]
+});
+```
+
+## conditions
 A condition can have the following forms:
 - `{fieldName: value}`
 - `{fieldName: {operator}}`
@@ -81,61 +109,71 @@ $or | Logic | a OR b
 $not | Logic | !(a AND b)
 $nor | Logic | !(a OR b)
 
-### queryOptions
+## queryOptions
+Property | Type | Attribute | Description
+:--- | :--- | :--- | :---
+fields | array | optional | An array of fields to be returned. Without `fields`, all fields will be part of the result
+sort | array | optional | An array where each entry is an array of the form `['fieldName', 'ASC' \| 'DESC']`
+limit | number | optional | Limit the result to number
+offset | number | optional | Offset the result to number
 
-Key | Type | Description
-:--- | :--- | :---
-fields | array | Select wich fields should be returned. Default is: `*`
-sort | object | Sort result. Object with keys as field name and values with `1` for ascending order and `-1` for descending order.
-limit | number | Limit results to number. 
-offset | number | Offsets results to number.
-distinct | boolean | Select distinct.
 
-### Examples
+# findOne
+`async findOne(name: string, ?conditions: object, ?queryOptions: object): object | null`  
+Same as [find](#find) but the result will be the first found entry. Uses `limit: 1` inside queryOptions.
 
-```javascript
-await store.find(tableName, {
-    createdAt: {
-        $and: {
-            $gt: '2021-12-17 02:24:00',
-            $lte: '2021-12-31 23:59:59',
-        } 
-    },
-    userId,
-},
-{
-    fields: ['userId', 'createdAt', 'name'],
-    sort: {createdAt: -1},
-    limit: 10,
-    offset: 100
-});
+### Return
+`object` | `null`
 
-await store.find(tableName, {
-    $or: [
-        {name: {$like: 'J%'}, createdAt: {$lte: '2021-12-17 02:24:00'}},
-        {name: {$like: 'H%'}, createdAt: {$gt: '2021-12-17 02:24:00'}}
-    ]
-});
-```
+# count
+`async count(name: string, ?conditions: object, ?queryOptions: object): Number`  
+Works like [find](#find) but returns the amount of found entries.
 
-## findOne(tableName, conditions, queryOptions)
-Convenience method for `find`
+### Return
+The amount of found entries
 
-Returns only the first result. Sets `limit:1`to queryOptions
+# insert
+`async insert(name: string, data: object): boolean`  
+Inserts a new entry into the table.
 
-## count(tableName, conditions, queryOptions)
-Convenience method for `find`
+### Parameters
+Name | Type | Attribute | Description
+:--- | :--- | :--- | :---
+name | string | | The name of the table.
+data | object | | An object containing the values to insert (`fieldName: value`)
 
-Returns the number of results
+### Return
+`true` if. Otherwise `false`.
 
-## insert(tableName, data)
+# update
+`async update(name: string, conditions: object, data: object): Number`  
+Updates entries in the table.
 
-## update(tableName, conditions, data)
+### Parameters
+Name | Type | Attribute | Description
+:--- | :--- | :--- | :---
+name | string | | The name of the table.
+conditions | string | | An object with conditions to specify the affected entries. See: [conditions](#conditions)
+data | object | | An object containing the values to update (`fieldName: value`)
 
-## delete(tableName, conditions)
+### Return
+The amount of affected entries.
 
-## beginTransaction()
+# delete
+`async delete(name: string, conditions: object): Number`  
+Deletes entries from the table.
 
-## commit()
+### Parameters
+Name | Type | Attribute | Description
+:--- | :--- | :--- | :---
+name | string | | The name of the table.
+conditions | string | | An object with conditions to specify the affected entries. See: [conditions](#conditions)
 
-## rollback()
+### Return
+The amount of affected entries.
+
+# beginTransaction()
+
+# commit()
+
+# rollback()
