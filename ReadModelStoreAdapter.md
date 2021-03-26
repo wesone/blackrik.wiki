@@ -3,7 +3,10 @@ The read model store adapter is an interface to a persistence level.
 
 ## Implementation
 To create a custom adapter, it is **important** to accept an additional parameter for the functions [insert](#insert), [update](#update) and [delete](#delete).  
-For example insert would transform from `insert(name: string, data: object)` to `insert(name: string, data: object, position: Number)`.  
+For example insert would transform from  
+`insert(name: string, data: object)`  
+to  
+`insert(name: string, data: object, position: Number)`.  
 That parameter will be the position (a number) of the event that is processed.  
 The adapter should save that position and associate it with the name of the table.  
 On every call to insert, update or delete the adapter has to make sure to refuse the execution if the given position is lower than the last position.  
