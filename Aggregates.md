@@ -12,7 +12,7 @@ The actual callback that will be executed will receive 3 parameters.
 To reject a command (e.g. in case the validation of the payload failed) the callback can throw an [exception](Blackrik#ERRORS)
 
 ### Parameters
-Parameter | Type | Attribute | Description
+Name | Type | Attribute | Description
 :--- | :--- | :--- | :---
 command | object | | The [command](#Command) to be processed by the callback
 state | object | | The calculated state that is created with the help of the aggregate's projection and that is based on all events that belong to the aggregateId
