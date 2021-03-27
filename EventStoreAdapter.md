@@ -48,6 +48,8 @@ Property | Type | Attribute | Description
 :--- | :--- | :--- | :---
 aggregateIds | array | optional | An array of strings with the desired aggregate IDs
 types | array | optional | An array of strings with the desired event types
+correlationIds | array | optional | An array of strings with the desired correlation IDs
+causationIds | array | optional | An array of strings with the desired causation IDs
 since | int | optional | To exclude events with a `timestamp` < `since`
 until | int | optional | To exclude events with a `timestamp` >= `until`
 limit | int | optional | To limit the number of returned events
