@@ -37,7 +37,7 @@ Publishes and event that needs to be passed to the subscribers.
 Name| Type | Attribute | Description
 :--- | :--- | :--- | :---
 name | string | | The aggregate name of the event
-event | object | | The event that to be published
+event | object | | The event to publish
 
 ### Return
 `true` if the event was published, otherwise `false`
