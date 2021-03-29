@@ -141,7 +141,7 @@ Same as [find](#find) but the result will be the first found entry. Uses `limit:
 `object` | `null`
 
 # count
-`async count(name: string, ?conditions: object, ?queryOptions: object): Number`  
+`async count(name: string, ?conditions: object, ?queryOptions: object): number`  
 Works like [find](#find) but returns the amount of found entries.
 
 ### Return
@@ -161,7 +161,7 @@ data | object | | An object containing the values to insert (`fieldName: value`)
 `true` if. Otherwise `false`.
 
 # update
-`async update(name: string, conditions: object, data: object): Number`  
+`async update(name: string, conditions: object, data: object): number`  
 Updates entries in the table.
 
 ### Parameters
@@ -175,7 +175,7 @@ data | object | | An object containing the values to update (`fieldName: value`)
 The amount of affected entries.
 
 # delete
-`async delete(name: string, conditions: object): Number`  
+`async delete(name: string, conditions: object): number`  
 Deletes entries from the table.
 
 ### Parameters
