@@ -32,10 +32,10 @@ public |     async [defineTable](ReadModelStoreAdapter#defineTable)(name: string
 public |     async [dropTable](ReadModelStoreAdapter#dropTable)(name: string)<br>Deletes the specified table
 public |     async [find](ReadModelStoreAdapter#find)(name: string, ?conditions: object, ?queryOptions: object): array<br>Loads entries from the store
 public |     async [findOne](ReadModelStoreAdapter#findOne)(name: string, ?conditions: object, ?queryOptions: object): object \| null<br>Loads a single entry from the store
-public |     async [count](ReadModelStoreAdapter#count)(name: string, ?conditions: object, ?queryOptions: object): Number<br>Returns the amount of found entries
+public |     async [count](ReadModelStoreAdapter#count)(name: string, ?conditions: object, ?queryOptions: object): number<br>Returns the amount of found entries
 public |     async [insert](ReadModelStoreAdapter#insert)(name: string, data: object): boolean<br>Inserts a new entry into the table
-public |     async [update](ReadModelStoreAdapter#update)(name: string, conditions: object, data: object): Number<br>Updates entries in the table
-public |     async [delete](ReadModelStoreAdapter#delete)(name: string, conditions: object): Number<br>Deletes entries from the table
+public |     async [update](ReadModelStoreAdapter#update)(name: string, conditions: object, data: object): number<br>Updates entries in the table
+public |     async [delete](ReadModelStoreAdapter#delete)(name: string, conditions: object): number<br>Deletes entries from the table
 
 # EventStoreAdapter
 Visibility | Property
