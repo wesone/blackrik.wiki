@@ -59,3 +59,10 @@ Property | Type | Attribute | Description
 :--- | :--- | :--- | :---
 [executeCommand](Blackrik#executeCommand) | Function | | Calls a command
 [scheduleCommand](Blackrik#scheduleCommand) | Function | | Delays a command execution
+
+Events that will be created by using the default side effects will be linked to the event that caused them.  
+For example:
+- the saga will be executed because of event A
+- the saga uses executeCommand (or scheduleCommand)
+- the command will create event B
+- event B will be linked to event A (like B is a child of A)
