@@ -146,7 +146,7 @@ name | string | | The name of the table.
 data | object | | An object containing the values to insert (`fieldName: value`)
 
 ### Return
-`true` if. Otherwise `false`.
+`true` if the entry was successfully inserted. Otherwise `false`.
 
 # update
 `async update(name: string, conditions: object, data: object): number`  
