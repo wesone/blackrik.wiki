@@ -100,14 +100,13 @@ blackrik = new Blackrik({
 Initializes the application and starts the server.
 
 # executeCommand
-`async executeCommand(command: object, ?causationEvent: object): boolean`  
+`async executeCommand(command: object): boolean`  
 Sends a command to an [aggregate](Aggregates#Introduction). 
  
 ### Parameters
 Name| Type | Attribute | Description
 :--- | :--- | :--- | :---
 command | object | | The command to be executed
-causationEvent | object | optional<br>default: `null` | An event that is the cause of this command (a resulting event will be a child of the causationEvent)
 
 ### Return
 `true` if an event was created, otherwise `false`  
@@ -149,7 +148,7 @@ catch(e)
 ```
 
 # scheduleCommand
-`async scheduleCommand(timestamp: number, command: object, ?causationEvent: object)`  
+`async scheduleCommand(timestamp: number, command: object): boolean`  
 Just like [executeCommand](#executeCommand), but it will execute the command at the specified timestamp.  
 It is not guaranteed that the command will execute at the exact specified point in time.  
 Under the hood scheduleCommand is implemented using [setTimeout](https://nodejs.org/api/timers.html#timers_settimeout_callback_delay_args).
