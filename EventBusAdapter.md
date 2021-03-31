@@ -12,7 +12,7 @@ Initalizes the adapter.
 Starts the event bus. This will be executed after all subscribers called `subscribe`.
 
 # subscribe
-`asnyc subscribe(name: string, type: string, callback: Function)`  
+`async subscribe(name: string, type: string, callback: Function)`  
 Add a listener function.
 
 ### Parameters
@@ -31,7 +31,7 @@ await eventBus.subscribe('User', 'USER_CREATED', event => {
 
 # publish
 `async publish(name: string, event: object): boolean`  
-Publishes and event that needs to be passed to the subscribers.
+Publishes an event that needs to be passed to the subscribers.
 
 ### Parameters
 Name| Type | Attribute | Description
