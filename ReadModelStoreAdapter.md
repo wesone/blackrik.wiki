@@ -2,7 +2,7 @@
 The read model store adapter is an interface to a persistence level.
 
 # defineTable
-`async defineTable(name: string, scheme: options, ?options: options): boolean`  
+`async defineTable(name: string, scheme: object, ?options: object): boolean`  
 Defines a table and it's structure. It will remove and recreate existing tables if their scheme changed.
 
 ### Parameters
