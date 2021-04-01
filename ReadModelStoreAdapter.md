@@ -156,7 +156,7 @@ Updates entries in the table.
 Name | Type | Attribute | Description
 :--- | :--- | :--- | :---
 name | string | | The name of the table.
-conditions | string | | An object with conditions to specify the affected entries. See: [conditions](#conditions)
+conditions | object | | An object with conditions to specify the affected entries. See: [conditions](#conditions)
 data | object | | An object containing the values to update (`fieldName: value`)
 
 ### Return
@@ -170,7 +170,7 @@ Deletes entries from the table.
 Name | Type | Attribute | Description
 :--- | :--- | :--- | :---
 name | string | | The name of the table.
-conditions | string | | An object with conditions to specify the affected entries. See: [conditions](#conditions)
+conditions | object | | An object with conditions to specify the affected entries. See: [conditions](#conditions)
 
 ### Return
 The amount of affected entries.
