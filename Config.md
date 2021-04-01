@@ -45,7 +45,7 @@ An array of objects where each object represents a read model.
 Each read model needs to have a unique `name` (that may be equal to a corresponding aggregate), a [projection](ReadModels#Projection) and [resolvers](ReadModel#Resolvers).  
 The projection and the resolvers depend on a store that is accessed through an adapter (if your store is a MySQL database, you need an adapter to that database).
 By default the adapter `'default'` will be used.  
-You can reference any adapter from the [ReadModelStoreAdapters](Config#ReadModelStoreAdapters) object.
+You can reference any adapter from the [readModelStoreAdapters](Config#readModelStoreAdapters) object.
 
 Example:
 ```javascript
@@ -69,7 +69,7 @@ An array of objects where each object represents a saga (also called process man
 Each saga needs to have a `name` (that may be equal to a corresponding aggregate) and a `source`.   
 Just like [read models](Config#ReadModels), sagas depend on a store that is accessed through an adapter.  
 By default the adapter `'default'` will be used.  
-You can reference any adapter from the [ReadModelStoreAdapters](Config#ReadModelStoreAdapters) object.
+You can reference any adapter from the [readModelStoreAdapters](Config#readModelStoreAdapters) object.
 
 Example:
 ```javascript
