@@ -28,7 +28,7 @@ Property | Type | Attribute | Description
 # ReadModelStoreAdapter
 Visibility | Property
 :---: | :---
-public |     async [defineTable](ReadModelStoreAdapter#defineTable)(name: string, scheme: options, ?options: options): boolean<br>Defines a table and it's structure
+public |     async [defineTable](ReadModelStoreAdapter#defineTable)(name: string, scheme: object, ?options: object): boolean<br>Defines a table and it's structure
 public |     async [dropTable](ReadModelStoreAdapter#dropTable)(name: string)<br>Deletes the specified table
 public |     async [find](ReadModelStoreAdapter#find)(name: string, ?conditions: object, ?queryOptions: object): array<br>Loads entries from the store
 public |     async [findOne](ReadModelStoreAdapter#findOne)(name: string, ?conditions: object, ?queryOptions: object): object \| null<br>Loads a single entry from the store
