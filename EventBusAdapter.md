@@ -5,7 +5,7 @@ Every adapter needs to expose a function that takes an options object as argumen
 
 # init
 `async init()`  
-Initalizes the adapter.
+Initializes the adapter.
 
 # start
 `async start()`  
