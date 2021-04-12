@@ -80,7 +80,7 @@ The callback returns the result of the query
 The context is an object that contains additional information or functions
 Property | Type | Attribute | Description
 :--- | :--- | :--- | :---
-- | | | 
+- | - | - | -
 
 Example:
 ```javascript
