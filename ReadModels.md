@@ -71,17 +71,24 @@ Name | Type | Attribute | Description
 :--- | :--- | :--- | :---
 store | object | | An instance of a [read model store adapter](ReadModelStoreAdapter)
 args | object | | An object containing the arguments to perform the query
+context | object | | An object that contains [additional information or helper functions](#Context)
 
 ### Return 
 The callback returns the result of the query
 
+## Context
+The context is an object that contains additional information or functions
+Property | Type | Attribute | Description
+:--- | :--- | :--- | :---
+- | | | 
+
 Example:
 ```javascript
 module.exports = {
-    get: async (store, args) => {
+    get: async (store, args, context) => {
         return await store.findOne('Users', {id: args.id});
     },
-    list: async (store, {ids}) => {
+    list: async (store, {ids}, context) => {
         return await store.find('Users', {
             id: {
                 $or: ids
