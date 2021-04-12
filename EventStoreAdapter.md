@@ -8,7 +8,7 @@ Every adapter needs to expose a function that takes an options object as argumen
 Initializes the adapter.
 
 # save
-`async save(event: object): int`  
+`async save(event: object): int | false`  
 Saves the event passed to it.
 
 ### Parameters
@@ -17,7 +17,7 @@ Name | Type | Attribute | Description
 event | object | | The event to be saved
 
 ### Return
-The position of the event inside the event store.
+The position of the event inside the event store or `false` if the new position of the event is already taken (conflict).
 
 Example:
 ```javascript
