@@ -35,7 +35,6 @@ payload | object | optional<br>default: `null` | An optional payload that contai
 The context is an object that contains additional information or functions
 Property | Type | Attribute | Description
 :--- | :--- | :--- | :---
-blackrik | object | | The [Blackrik instance](Blackrik)
 causationEvent | object | optional | An event that caused this command. If the command returns a new event, the causationEvent will be the event's "parent"
 
 ## Event
