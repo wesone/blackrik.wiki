@@ -12,6 +12,7 @@ A config can have the following properties:
     readModelStoreAdapters: {},
     eventStoreAdapter: {},
     eventBusAdapter: {},
+    contextProvider: () => ({}),
     server: {
         config: {},
         middlewares: [],
@@ -156,6 +157,18 @@ eventBusAdapter: {
         brokers: ['localhost:9092']
     }
 }
+```
+
+# contextProvider
+An optional function to create a custom context to use inside [commands](Aggregates#Commands) and [queries](ReadModels#Resolvers).  
+The function receives the `req` object (just like [routes](#routes) and [middlewares](#middlewares)) which may be `null` if the command or query was not called by the HTTP API.  
+The function should return an object that holds infos or helper functions. Reserved properties (e.g. `causationEvent`) may be overridden.
+
+Example:
+```javascript
+contextProvider: (req = null) => ({
+    user: req?.user ?? 'system'
+})
 ```
 
 # server
