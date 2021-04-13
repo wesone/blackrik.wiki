@@ -50,7 +50,7 @@ Visibility | Property
 :---: | :---
 public |     async [init](EventBusAdapter#init)()<br>Initializes the adapter
 public |     async [start](EventBusAdapter#start)()<br>Starts the event bus
-public |     async [subscribe](EventBusAdapter#subscribe)(name: string, type: string, callback: Function)<br>Subscribes to an event
+public |     async [subscribe](EventBusAdapter#subscribe)(name: string, type: string, callback: function)<br>Subscribes to an event
 public |     async [publish](EventBusAdapter#publish)(name: string, event: object): boolean<br>Publishes an event
 
 # HTTP API
