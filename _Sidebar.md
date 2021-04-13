@@ -21,6 +21,7 @@
         * [Projection](ReadModels#Projection)
         * [Resolvers](ReadModels#Resolvers)
     * [Sagas](Sagas)
+        * [Workflows](Workflows)
     * [ReadModelStoreAdapter](ReadModelStoreAdapter)
     * [EventStoreAdapter](EventStoreAdapter)
     * [EventBusAdapter](EventBusAdapter)
