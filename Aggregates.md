@@ -32,7 +32,8 @@ timestamp | int | | The timestamp of the command issuing
 payload | object | optional<br>default: `null` | An optional payload that contains options or arguments for the command
 
 ## Context
-The context is an object that contains additional information or functions
+The context is an object that contains additional information or functions.  
+Custom properties can be added with the [contextProvider](Config#contextProvider)
 Property | Type | Attribute | Description
 :--- | :--- | :--- | :---
 causationEvent | object | optional | An event that caused this command. If the command returns a new event, the causationEvent will be the event's "parent"
