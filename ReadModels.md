@@ -77,7 +77,8 @@ context | object | | An object that contains [additional information or helper f
 The callback returns the result of the query
 
 ## Context
-The context is an object that contains additional information or functions
+The context is an object that contains additional information or functions.  
+Custom properties can be added with the [contextProvider](Config#contextProvider)
 Property | Type | Attribute | Description
 :--- | :--- | :--- | :---
  |  |  | 
