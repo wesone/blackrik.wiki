@@ -9,6 +9,7 @@
         * [readModelStoreAdapters](Config#readModelStoreAdapters)
         * [eventStoreAdapter](Config#eventStoreAdapter)
         * [eventBusAdapter](Config#eventBusAdapter)
+        * [contextProvider](Config#contextProvider)
         * [server](Config#server)
             * [config](Config#config)
             * [middlewares](Config#middlewares)
