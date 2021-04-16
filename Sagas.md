@@ -17,7 +17,7 @@ module.exports = {
         init: async store => {
             await store.defineTable('EmailAddresses', {
                 email: {
-                    type: 'String',
+                    type: 'string',
                     primaryKey: true
                 }
             });
