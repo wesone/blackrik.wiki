@@ -23,9 +23,9 @@ await store.defineTable(tableName, {
         primaryKey: true
     },
     test: {
-        type: 'String',
+        type: 'string',
     },
-    test2: 'Number'
+    test2: 'number'
 });
 ```
 
@@ -33,7 +33,7 @@ await store.defineTable(tableName, {
 Each key is the name of a field with a value that is either the data type of the field (as string) or an object describing the field:
 Property | Type | Attribute | Description
 :--- | :--- | :--- | :---
-type | string | | The field's data type. Can be one of the following:<br>`Boolean` true or false<br>`Date` Dates like JavaScript Date objects<br>`JSON` Objects that can be JSON serialized<br>`Number` Positive or negative float or integer<br>`String` Strings with a max length of 512 characters<br>`Text` Strings of indefinite length<br>`uuid` Strings with 36 characters
+type | string | | The field's data type. Can be one of the following:<br>`boolean` true or false<br>`date` Dates like JavaScript Date objects<br>`json` Objects that can be JSON serialized<br>`number` Positive or negative float or integer<br>`string` Strings with a max length of 512 characters<br>`text` Strings of indefinite length<br>`uuid` Strings with 36 characters
 primaryKey | boolean | optional | Sets the field as Primary key
 unique | boolean | optional | Sets the field to be unique across all entries
 
