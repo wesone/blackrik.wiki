@@ -27,7 +27,7 @@ Each step in a workflow can define transitions. These transitions are triggered 
 For each step you can define a rollback action that can execute compensation actions such as cancelling an order or sending a command to notify the system of a failed business case.
 These rollback actions are executed in reverse order.
 
-[image]
+![image](https://user-images.githubusercontent.com/55196856/115556239-bf28d480-a2b0-11eb-968b-9bcd55ad4ff1.png)
 
 # Configuration
 
@@ -70,7 +70,7 @@ Same as `action workflow object` but you don't have access to the `transition()`
 
 In this example we give the user the option to revert to the old email-address if it has changed.
 
-[image]
+![image](https://user-images.githubusercontent.com/55196856/115555769-30b45300-a2b0-11eb-842e-05979111cd63.png)
 
 ```javascript
 const config = {
